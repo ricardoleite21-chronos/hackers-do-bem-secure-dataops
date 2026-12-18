@@ -1,0 +1,17 @@
+{
+  "input": "synthetic bytes",
+  "sha256_verified": true,
+  "modified_payload_detected": true,
+  "fernet_roundtrip": true,
+  "modified_ciphertext_rejected": true,
+  "ed25519_signature_verified": true,
+  "modified_signature_input_rejected": true,
+  "certificate_issuer_signature_validity_name_checks": true,
+  "expired_certificate_rejected": true,
+  "tls_memory_handshake_verified": true,
+  "tls_version": "TLSv1.3",
+  "wrong_hostname_rejected": true,
+  "keys_persisted": false,
+  "tls_live_connection": false,
+  "note": "Ephemeral lab; real TLS handshake in memory, not a network deployment or production PKI."
+}

@@ -1,0 +1,22 @@
+{
+  "index_patterns": ["secure-dataops-*-lab"],
+  "template": {
+    "mappings": {
+      "properties": {
+        "@timestamp": {"type": "date"},
+        "data_origin": {"type": "keyword"},
+        "asset_id": {"type": "keyword"},
+        "event_id": {"type": "keyword"},
+        "alert_id": {"type": "keyword"},
+        "event_type": {"type": "keyword"},
+        "outcome": {"type": "keyword"},
+        "severity": {"type": "keyword"},
+        "rule": {"type": "keyword"},
+        "actor": {"type": "keyword"},
+        "role": {"type": "keyword"},
+        "zone": {"type": "keyword"},
+        "mode": {"type": "keyword"}
+      }
+    }
+  }
+}

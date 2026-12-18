@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "data_origin": "synthetic and isolated",
+    "assets": 8,
+    "events": 500,
+    "alerts": 7,
+    "configuration_findings": 10,
+    "alert_severity": {
+      "HIGH": 4,
+      "MEDIUM": 3
+    },
+    "risk_severity": {
+      "CRITICAL": 6,
+      "HIGH": 4
+    },
+    "event_outcomes": {
+      "FAILED": 34,
+      "REPORTED": 2,
+      "SUCCESS": 464
+    },
+    "alerts_by_rule": {
+      "AUTH_BURST": 2,
+      "ENDPOINT_WARNING": 1,
+      "INTEGRITY_FAILURE": 1,
+      "PRIVILEGE_CHANGE": 1,
+      "RESTRICTED_EXPORT": 1,
+      "SOCIAL_REPORT": 1
+    }
+  },
+  "scenario_validation": {
+    "scenario_count": 7,
+    "matched": 7,
+    "unmatched_alerts": 0,
+    "cases": [
+      {
+        "scenario": "Repeated failed authentication 1",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0481"
+      },
+      {
+        "scenario": "Repeated failed authentication 2",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0487"
+      },
+      {
+        "scenario": "Non-admin successful privilege change",
+        "matched": true,
+        "alert_id": "PRIVILEGE_CHANGE-E0494"
+      },
+      {
+        "scenario": "Restricted export outside role policy",
+        "matched": true,
+        "alert_id": "RESTRICTED_EXPORT-E0495"
+      },
+      {
+        "scenario": "Reported integrity failure",
+        "matched": true,
+        "alert_id": "INTEGRITY_FAILURE-E0496"
+      },
+      {
+        "scenario": "Synthetic endpoint warning",
+        "matched": true,
+        "alert_id": "ENDPOINT_WARNING-E0497"
+      },
+      {
+        "scenario": "Synthetic social engineering report",
+        "matched": true,
+        "alert_id": "SOCIAL_REPORT-E0498"
+      }
+    ],
+    "note": "Fixture coverage, not a real-world detection accuracy estimate."
+  }
+}

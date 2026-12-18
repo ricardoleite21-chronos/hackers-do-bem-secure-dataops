@@ -1,0 +1,14 @@
+{
+  "events_daily_volume": {
+    "index": "secure-dataops-events-lab",
+    "body": {"size": 0, "aggs": {"events_per_day": {"date_histogram": {"field": "@timestamp", "calendar_interval": "day"}}}}
+  },
+  "alerts_by_rule": {
+    "index": "secure-dataops-alerts-lab",
+    "body": {"size": 0, "aggs": {"rules": {"terms": {"field": "rule"}}}}
+  },
+  "high_alerts": {
+    "index": "secure-dataops-alerts-lab",
+    "body": {"size": 100, "query": {"term": {"severity": "HIGH"}}}
+  }
+}

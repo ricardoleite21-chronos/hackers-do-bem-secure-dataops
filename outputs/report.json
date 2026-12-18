@@ -1,0 +1,326 @@
+{
+  "summary": {
+    "data_origin": "synthetic and isolated",
+    "assets": 8,
+    "events": 500,
+    "alerts": 7,
+    "configuration_findings": 10,
+    "alert_severity": {
+      "HIGH": 4,
+      "MEDIUM": 3
+    },
+    "risk_severity": {
+      "CRITICAL": 6,
+      "HIGH": 4
+    },
+    "event_outcomes": {
+      "FAILED": 34,
+      "REPORTED": 2,
+      "SUCCESS": 464
+    },
+    "alerts_by_rule": {
+      "AUTH_BURST": 2,
+      "ENDPOINT_WARNING": 1,
+      "INTEGRITY_FAILURE": 1,
+      "PRIVILEGE_CHANGE": 1,
+      "RESTRICTED_EXPORT": 1,
+      "SOCIAL_REPORT": 1
+    }
+  },
+  "alerts": [
+    {
+      "alert_id": "AUTH_BURST-E0481",
+      "rule": "AUTH_BURST",
+      "severity": "MEDIUM",
+      "asset_id": "A01",
+      "timestamp": "2024-04-12T10:05:00Z",
+      "actor": "lab-burst-1",
+      "event_ids": [
+        "E0481",
+        "E0482",
+        "E0483",
+        "E0484",
+        "E0485",
+        "E0486"
+      ],
+      "message": "Múltiplas autenticações malsucedidas",
+      "recommendation": "Verificar origem e contexto; encaminhar para triagem.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "PRIVILEGE_CHANGE-E0494",
+      "rule": "PRIVILEGE_CHANGE",
+      "severity": "HIGH",
+      "asset_id": "A06",
+      "timestamp": "2024-04-14T11:00:00Z",
+      "actor": "lab-analyst-change",
+      "event_ids": [
+        "E0494"
+      ],
+      "message": "Alteração de privilégios fora do papel administrativo",
+      "recommendation": "Conferir autorização e trilha de mudança.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "RESTRICTED_EXPORT-E0495",
+      "rule": "RESTRICTED_EXPORT",
+      "severity": "HIGH",
+      "asset_id": "A03",
+      "timestamp": "2024-04-15T14:00:00Z",
+      "actor": "lab-analyst-export",
+      "event_ids": [
+        "E0495"
+      ],
+      "message": "Exportação restrita fora da política do laboratório",
+      "recommendation": "Validar escopo e autorização com responsável pelos dados.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "AUTH_BURST-E0487",
+      "rule": "AUTH_BURST",
+      "severity": "MEDIUM",
+      "asset_id": "A04",
+      "timestamp": "2024-04-16T10:06:00Z",
+      "actor": "lab-burst-2",
+      "event_ids": [
+        "E0487",
+        "E0488",
+        "E0489",
+        "E0490",
+        "E0491",
+        "E0492",
+        "E0493"
+      ],
+      "message": "Múltiplas autenticações malsucedidas",
+      "recommendation": "Verificar origem e contexto; encaminhar para triagem.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "INTEGRITY_FAILURE-E0496",
+      "rule": "INTEGRITY_FAILURE",
+      "severity": "HIGH",
+      "asset_id": "A08",
+      "timestamp": "2024-04-16T17:00:00Z",
+      "actor": "lab-service-check",
+      "event_ids": [
+        "E0496"
+      ],
+      "message": "Verificação de integridade reportou falha",
+      "recommendation": "Comparar com referência confiável; preservar evidência.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "ENDPOINT_WARNING-E0497",
+      "rule": "ENDPOINT_WARNING",
+      "severity": "HIGH",
+      "asset_id": "A05",
+      "timestamp": "2024-04-18T09:00:00Z",
+      "actor": "lab-service-sensor",
+      "event_ids": [
+        "E0497"
+      ],
+      "message": "Sensor sintético reportou alerta",
+      "recommendation": "Revisar sinal e encaminhar para equipe autorizada.",
+      "mode": "DRY_RUN"
+    },
+    {
+      "alert_id": "SOCIAL_REPORT-E0498",
+      "rule": "SOCIAL_REPORT",
+      "severity": "MEDIUM",
+      "asset_id": "A04",
+      "timestamp": "2024-04-19T13:00:00Z",
+      "actor": "lab-analyst-report",
+      "event_ids": [
+        "E0498"
+      ],
+      "message": "Relato fictício de engenharia social",
+      "recommendation": "Orientar registro, preservação e triagem sem abrir artefatos suspeitos.",
+      "mode": "DRY_RUN"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "A02-CFG01",
+      "asset_id": "A02",
+      "control": "CFG01",
+      "field": "public_access",
+      "title": "Acesso público desnecessário",
+      "likelihood": 5,
+      "impact": 5,
+      "score": 25,
+      "severity": "CRITICAL",
+      "action": "Restringir exposição e revisar permissões.",
+      "csf": "Protect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A01-CFG03",
+      "asset_id": "A01",
+      "control": "CFG03",
+      "field": "tls_required",
+      "title": "TLS não exigido",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "action": "Exigir protocolo seguro e validação de certificados.",
+      "csf": "Protect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A01-CFG04",
+      "asset_id": "A01",
+      "control": "CFG04",
+      "field": "least_privilege",
+      "title": "Privilégios excessivos",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "action": "Revisar escopo de permissões e segregação.",
+      "csf": "Govern",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A02-CFG02",
+      "asset_id": "A02",
+      "control": "CFG02",
+      "field": "at_rest_encryption",
+      "title": "Criptografia em repouso ausente",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "action": "Habilitar criptografia segundo política.",
+      "csf": "Protect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A06-CFG04",
+      "asset_id": "A06",
+      "control": "CFG04",
+      "field": "least_privilege",
+      "title": "Privilégios excessivos",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "action": "Revisar escopo de permissões e segregação.",
+      "csf": "Govern",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A08-CFG02",
+      "asset_id": "A08",
+      "control": "CFG02",
+      "field": "at_rest_encryption",
+      "title": "Criptografia em repouso ausente",
+      "likelihood": 4,
+      "impact": 5,
+      "score": 20,
+      "severity": "CRITICAL",
+      "action": "Habilitar criptografia segundo política.",
+      "csf": "Protect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A03-CFG05",
+      "asset_id": "A03",
+      "control": "CFG05",
+      "field": "audit_logging",
+      "title": "Auditoria desabilitada",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "HIGH",
+      "action": "Habilitar trilha de auditoria com retenção definida.",
+      "csf": "Detect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A08-CFG07",
+      "asset_id": "A08",
+      "control": "CFG07",
+      "field": "backup_tested",
+      "title": "Restauração não testada",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "severity": "HIGH",
+      "action": "Planejar e testar restauração autorizada.",
+      "csf": "Recover",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A04-CFG06",
+      "asset_id": "A04",
+      "control": "CFG06",
+      "field": "mfa_admin",
+      "title": "MFA administrativa ausente",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "severity": "HIGH",
+      "action": "Exigir autenticação forte para administração.",
+      "csf": "Protect",
+      "status": "OPEN_SIMULATED"
+    },
+    {
+      "risk_id": "A05-CFG07",
+      "asset_id": "A05",
+      "control": "CFG07",
+      "field": "backup_tested",
+      "title": "Restauração não testada",
+      "likelihood": 3,
+      "impact": 4,
+      "score": 12,
+      "severity": "HIGH",
+      "action": "Planejar e testar restauração autorizada.",
+      "csf": "Recover",
+      "status": "OPEN_SIMULATED"
+    }
+  ],
+  "scenario_validation": {
+    "scenario_count": 7,
+    "matched": 7,
+    "unmatched_alerts": 0,
+    "cases": [
+      {
+        "scenario": "Repeated failed authentication 1",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0481"
+      },
+      {
+        "scenario": "Repeated failed authentication 2",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0487"
+      },
+      {
+        "scenario": "Non-admin successful privilege change",
+        "matched": true,
+        "alert_id": "PRIVILEGE_CHANGE-E0494"
+      },
+      {
+        "scenario": "Restricted export outside role policy",
+        "matched": true,
+        "alert_id": "RESTRICTED_EXPORT-E0495"
+      },
+      {
+        "scenario": "Reported integrity failure",
+        "matched": true,
+        "alert_id": "INTEGRITY_FAILURE-E0496"
+      },
+      {
+        "scenario": "Synthetic endpoint warning",
+        "matched": true,
+        "alert_id": "ENDPOINT_WARNING-E0497"
+      },
+      {
+        "scenario": "Synthetic social engineering report",
+        "matched": true,
+        "alert_id": "SOCIAL_REPORT-E0498"
+      }
+    ],
+    "note": "Fixture coverage, not a real-world detection accuracy estimate."
+  }
+}

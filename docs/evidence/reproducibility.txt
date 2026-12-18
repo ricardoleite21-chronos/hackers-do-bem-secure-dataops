@@ -1,0 +1,147 @@
+Clean-copy validation: Python Python 3.12.16
+streamlit 1.68.0
+fastapi 0.141.1
+cryptography 50.0.0
+pytest 9.0.3
+bandit 1.9.4
+pip-audit 2.10.1
+pillow 13.0.0
+Generated 8 fictional assets, 500 events and 7 labeled scenarios.
+{
+  "summary": {
+    "data_origin": "synthetic and isolated",
+    "assets": 8,
+    "events": 500,
+    "alerts": 7,
+    "configuration_findings": 10,
+    "alert_severity": {
+      "HIGH": 4,
+      "MEDIUM": 3
+    },
+    "risk_severity": {
+      "CRITICAL": 6,
+      "HIGH": 4
+    },
+    "event_outcomes": {
+      "FAILED": 34,
+      "REPORTED": 2,
+      "SUCCESS": 464
+    },
+    "alerts_by_rule": {
+      "AUTH_BURST": 2,
+      "ENDPOINT_WARNING": 1,
+      "INTEGRITY_FAILURE": 1,
+      "PRIVILEGE_CHANGE": 1,
+      "RESTRICTED_EXPORT": 1,
+      "SOCIAL_REPORT": 1
+    }
+  },
+  "scenario_validation": {
+    "scenario_count": 7,
+    "matched": 7,
+    "unmatched_alerts": 0,
+    "cases": [
+      {
+        "scenario": "Repeated failed authentication 1",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0481"
+      },
+      {
+        "scenario": "Repeated failed authentication 2",
+        "matched": true,
+        "alert_id": "AUTH_BURST-E0487"
+      },
+      {
+        "scenario": "Non-admin successful privilege change",
+        "matched": true,
+        "alert_id": "PRIVILEGE_CHANGE-E0494"
+      },
+      {
+        "scenario": "Restricted export outside role policy",
+        "matched": true,
+        "alert_id": "RESTRICTED_EXPORT-E0495"
+      },
+      {
+        "scenario": "Reported integrity failure",
+        "matched": true,
+        "alert_id": "INTEGRITY_FAILURE-E0496"
+      },
+      {
+        "scenario": "Synthetic endpoint warning",
+        "matched": true,
+        "alert_id": "ENDPOINT_WARNING-E0497"
+      },
+      {
+        "scenario": "Synthetic social engineering report",
+        "matched": true,
+        "alert_id": "SOCIAL_REPORT-E0498"
+      }
+    ],
+    "note": "Fixture coverage, not a real-world detection accuracy estimate."
+  }
+}
+{
+  "input": "synthetic bytes",
+  "sha256_verified": true,
+  "modified_payload_detected": true,
+  "fernet_roundtrip": true,
+  "modified_ciphertext_rejected": true,
+  "ed25519_signature_verified": true,
+  "modified_signature_input_rejected": true,
+  "certificate_issuer_signature_validity_name_checks": true,
+  "expired_certificate_rejected": true,
+  "tls_memory_handshake_verified": true,
+  "tls_version": "TLSv1.3",
+  "wrong_hostname_rejected": true,
+  "keys_persisted": false,
+  "tls_live_connection": false,
+  "note": "Ephemeral lab; real TLS handshake in memory, not a network deployment or production PKI."
+}
+{
+  "logical_fingerprints_match": true,
+  "sqlite_integrity": true,
+  "foreign_keys_valid": true,
+  "tables": {
+    "assets": {
+      "rows": 8,
+      "sha256": "a5f1d77cd0071e67c64885d4c4f1ab7853bf5445aee34d80d7aafdc7ab8ad799"
+    },
+    "events": {
+      "rows": 500,
+      "sha256": "b71325c57f6f6f307236193ba194dc4b51695bf8f1b45848fc270c1b1f826181"
+    },
+    "alerts": {
+      "rows": 7,
+      "sha256": "7aab60f4a66f70c2b96744d7ffedf02f661bef0426b1b52542c7ffd578d620cb"
+    },
+    "alert_evidence": {
+      "rows": 18,
+      "sha256": "22ee43c8c8e612a2803fe61162ba2d8b8a57de3445bbc35bb038d8f1f3bf4dd9"
+    },
+    "risks": {
+      "rows": 10,
+      "sha256": "192dce5b2ba4c418d981ce0ae1d2aac89664466fc10cc89b19d82fff1cfd9356"
+    }
+  },
+  "source_read_only": true,
+  "temporary_backup_removed": true,
+  "note": "Local restore experiment, not a production RPO/RTO measurement."
+}
+data/assets.csv: OK
+data/events.csv: OK
+data/scenario_labels.json: OK
+outputs/report.json: OK
+outputs/elastic-bulk.ndjson: OK
+docs/evidence/recovery.json: OK
+.................................................                        [100%]
+=============================== warnings summary ===============================
+../.secure-final-deps/fastapi/testclient.py:1
+  /workspace/scratch/98ae6ab42742/.secure-final-deps/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 1 warning in 3.30s
+PASS: preview generated using validated synthetic event and risk counts.
+PASS: links, four SQL analytical queries and SQLite base.
+Verified saved post-remediation pip-audit report: 79 packages, 0 known advisories at audit time.
+PASS: clean copy rebuilt exact data, alerts, risks, export and recovery fingerprints.

@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "Repeated failed authentication 1",
+    "rule": "AUTH_BURST",
+    "event_ids": [
+      "E0481",
+      "E0482",
+      "E0483",
+      "E0484",
+      "E0485",
+      "E0486"
+    ]
+  },
+  {
+    "scenario": "Repeated failed authentication 2",
+    "rule": "AUTH_BURST",
+    "event_ids": [
+      "E0487",
+      "E0488",
+      "E0489",
+      "E0490",
+      "E0491",
+      "E0492",
+      "E0493"
+    ]
+  },
+  {
+    "scenario": "Non-admin successful privilege change",
+    "rule": "PRIVILEGE_CHANGE",
+    "event_ids": [
+      "E0494"
+    ]
+  },
+  {
+    "scenario": "Restricted export outside role policy",
+    "rule": "RESTRICTED_EXPORT",
+    "event_ids": [
+      "E0495"
+    ]
+  },
+  {
+    "scenario": "Reported integrity failure",
+    "rule": "INTEGRITY_FAILURE",
+    "event_ids": [
+      "E0496"
+    ]
+  },
+  {
+    "scenario": "Synthetic endpoint warning",
+    "rule": "ENDPOINT_WARNING",
+    "event_ids": [
+      "E0497"
+    ]
+  },
+  {
+    "scenario": "Synthetic social engineering report",
+    "rule": "SOCIAL_REPORT",
+    "event_ids": [
+      "E0498"
+    ]
+  }
+]

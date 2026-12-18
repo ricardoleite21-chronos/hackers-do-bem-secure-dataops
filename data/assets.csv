@@ -1,0 +1,9 @@
+asset_id,asset_name,service_model,deployment_model,classification,impact,public_access,at_rest_encryption,tls_required,least_privilege,audit_logging,mfa_admin,backup_tested
+A01,Ingestion API,PaaS,private,restricted,5,0,1,0,0,1,1,1
+A02,Object storage,IaaS,public,restricted,5,1,0,1,1,1,1,1
+A03,Analytics warehouse,PaaS,private,restricted,5,0,1,1,1,0,1,1
+A04,BI portal,SaaS,public,internal,3,0,1,1,1,1,0,1
+A05,Orchestrator,PaaS,hybrid,internal,4,0,1,1,1,1,1,0
+A06,Secrets service,PaaS,private,restricted,5,0,1,1,0,1,1,1
+A07,Monitoring,IaaS,private,internal,4,0,1,1,1,1,1,1
+A08,Backup repository,IaaS,private,restricted,5,0,0,1,1,1,1,0

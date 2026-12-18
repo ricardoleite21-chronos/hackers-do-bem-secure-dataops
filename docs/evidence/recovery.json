@@ -1,0 +1,30 @@
+{
+  "logical_fingerprints_match": true,
+  "sqlite_integrity": true,
+  "foreign_keys_valid": true,
+  "tables": {
+    "assets": {
+      "rows": 8,
+      "sha256": "a5f1d77cd0071e67c64885d4c4f1ab7853bf5445aee34d80d7aafdc7ab8ad799"
+    },
+    "events": {
+      "rows": 500,
+      "sha256": "b71325c57f6f6f307236193ba194dc4b51695bf8f1b45848fc270c1b1f826181"
+    },
+    "alerts": {
+      "rows": 7,
+      "sha256": "7aab60f4a66f70c2b96744d7ffedf02f661bef0426b1b52542c7ffd578d620cb"
+    },
+    "alert_evidence": {
+      "rows": 18,
+      "sha256": "22ee43c8c8e612a2803fe61162ba2d8b8a57de3445bbc35bb038d8f1f3bf4dd9"
+    },
+    "risks": {
+      "rows": 10,
+      "sha256": "192dce5b2ba4c418d981ce0ae1d2aac89664466fc10cc89b19d82fff1cfd9356"
+    }
+  },
+  "source_read_only": true,
+  "temporary_backup_removed": true,
+  "note": "Local restore experiment, not a production RPO/RTO measurement."
+}
