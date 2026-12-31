@@ -1,0 +1,18 @@
+Validação local — 30/12/2026
+Python 3.12.16 / coverage.py 7.18.1 / pytest 9.0.3
+61 testes aprovados, 1 aviso de depreciação do TestClient, sem falhas ou skips (6,07s).
+Cobertura de instruções combinada das execuções reais dos cinco módulos CLI e suíte pytest:
+
+dashboard/app.py      73/73    100%
+src/api.py            55/55    100%
+src/crypto_lab.py    117/117   100%
+src/generate_data.py  52/52    100%
+src/model.py          98/98    100%
+src/pipeline.py       56/56    100%
+src/recovery.py       39/39    100%
+src/visual.py         49/49    100%
+TOTAL                539/539   100%
+
+Dados regenerados: 8 ativos, 500 eventos, 7 alertas e 10 riscos; 7/7 cenários reconciliados. Handshake TLS em memória, backup/restauração SQLite e preview aprovados. Doze regressões adicionais verificam os controles defensivos, falhas de certificados, timeout TLS simulado, dependências defeituosas em doubles e recusa de resultados inválidos. Nenhuma atividade remota, credencial real ou sistema de produção.
+Bandit: 0 achados (nenhum arquivo excluído). Auditoria de dependências em 30/12: Pillow 13.0.0 — CVE-2026-137940; pip-audit não indicou edição corrigida, e o índice de pacotes confirmou 13.0.0 como versão mais recente. Não há justificativa para voltar a versões antigas anteriormente vulneráveis. Aguardar atualização, repetir auditoria e testes; manter uso exclusivamente local, sem entrada de imagens externas. O gate pip-audit permanece obrigatório. As evidências anteriores de zero avisos são históricas e não representam a situação atual.
+Docker e Elastic nativos não homologados. GitHub Actions: revisão publicada, execução remota pendente.
