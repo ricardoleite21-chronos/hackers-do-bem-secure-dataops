@@ -3,13 +3,13 @@
 [![Hackers do Bem](https://img.shields.io/badge/Hackers%20do%20Bem-B%C3%A1sico%2064h-17145D?style=flat-square)](https://hackersdobem.org.br/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Read%20Only-009688?style=flat-square&logo=fastapi)](src/api.py)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](dashboard/app.py)
+[![Dashboard](https://img.shields.io/badge/Dashboard-FastAPI%20%2B%20SVG-009688?style=flat-square&logo=fastapi)](dashboard/app.py)
 [![SQLite](https://img.shields.io/badge/SQLite-Validated-003B57?style=flat-square&logo=sqlite)](sql/schema.sql)
-[![Pytest](https://img.shields.io/badge/Pytest-61%20aprovados-2E8B57?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
-[![Coverage](https://img.shields.io/badge/Cobertura-100%25-2E8B57?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
+[![Pytest](https://img.shields.io/badge/Pytest-64%20aprovados-2E8B57?style=flat-square)](docs/evidence/remediation-v2-2026-12-30.txt)
+[![Coverage](https://img.shields.io/badge/Cobertura-100%25-2E8B57?style=flat-square)](docs/evidence/remediation-v2-2026-12-30.txt)
 [![Quality](https://github.com/ricardoleite21-chronos/hackers-do-bem-secure-dataops/actions/workflows/quality.yml/badge.svg)](https://github.com/ricardoleite21-chronos/hackers-do-bem-secure-dataops/actions/workflows/quality.yml)
 [![Bandit](https://img.shields.io/badge/Bandit-0%20achados-2E8B57?style=flat-square)](docs/evidence/bandit.json)
-[![pip-audit](https://img.shields.io/badge/pip--audit-1%20aviso%20pendente-E0A000?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
+[![pip-audit](https://img.shields.io/badge/pip--audit-0%20avisos-2E8B57?style=flat-square)](docs/evidence/remediation-v2-2026-12-30.txt)
 [![Data](https://img.shields.io/badge/Dados-Sint%C3%A9ticos-087E89?style=flat-square)](data/events.csv)
 [![License](https://img.shields.io/badge/C%C3%B3digo-MIT-087E89?style=flat-square)](LICENSE)
 
@@ -19,7 +19,7 @@
 
 > Projeto independente e educacional. Todos os ativos, identidades, eventos e cenários são fictícios. Código, testes e evidências foram executados localmente; não há acesso a infraestrutura corporativa, ataque, varredura remota, malware ou resposta automática.
 
-![Painel estático gerado a partir dos dados e resultados validados do laboratório](docs/assets/visao-executiva.png)
+![Painel estático gerado a partir dos dados e resultados validados do laboratório](docs/assets/visao-executiva.svg)
 
 ## Certificação
 
@@ -49,7 +49,7 @@ flowchart LR
     D --> C
     E --> C
     C --> F["API REST: somente leitura"]
-    B --> G["Streamlit: dashboard local"]
+    B --> G["FastAPI: dashboard HTML/SVG local"]
     D --> G
     E --> G
     C --> H["Backup e restauração"]
@@ -81,10 +81,10 @@ A página e o manual públicos confirmam 64 horas e seis eixos; o projeto não r
 | Cenários sintéticos reconciliados | 7/7 |
 | Alertas observados | 7 (4 HIGH e 3 MEDIUM) |
 | Achados de configuração | 10 (6 CRITICAL e 4 HIGH) |
-| Testes automatizados | 61/61 (100%) |
-| Cobertura de instruções Python (src e dashboard) | 100% (539/539) |
+| Testes automatizados | 64/64 (100%) |
+| Cobertura de instruções Python (src e dashboard) | 100% (542/542) |
 | Bandit — achados na análise do código | 0 |
-| pip-audit — revisão de 30/12/2026 | 1 aviso pendente (Pillow 13.0.0) |
+| pip-audit — versão 2, ambiente limpo | 0 vulnerabilidades conhecidas na consulta de 30/12/2026 |
 
 Os alertas não são incidentes confirmados. Os dez riscos são condições fictícias a tratar, não CVEs ou falhas em equipamentos reais. O casamento exato de rótulos sintéticos não permite inferir acurácia em produção.
 
@@ -98,7 +98,7 @@ Os alertas não são incidentes confirmados. Os dez riscos são condições fict
 
 Na auditoria histórica de 18/12/2026, a primeira consulta do ambiente Python encontrou 48 entradas de avisos em três pacotes (há IDs repetidos). As versões foram atualizadas, regressão e análise estática repetidas, e a auditoria final não retornou avisos conhecidos no conjunto instalado. Isso não garante segurança absoluta, nem elimina a necessidade de atualização contínua.
 
-**Revisão de 30/12/2026:** os 61 testes e 539/539 instruções passaram; Bandit retornou zero achados. O pip-audit identificou CVE-2026-137940 em Pillow 13.0.0, sem versão corrigida indicada na consulta. Não há versão mais recente no índice consultado; mantenha o laboratório local, sem imagens externas, e revalide quando houver correção. O CI não ignora esse aviso. [Evidência atual](docs/evidence/validation-2026-12-30.txt).
+**Versão 2 — 30/12/2026:** a auditoria anterior identificou [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) em Pillow 13.0.0, sem release corrigida disponível. Em vez de ignorar a vulnerabilidade, substituímos Streamlit e Matplotlib por FastAPI, HTML e SVG gerado em Python, sem decodificação de imagens e sem dependências de visualização externas. Preservados os filtros, gráficos, tabelas, triagem de evidências e exportação CSV. A instalação limpa exclui Pillow, 64 testes passaram, 542/542 instruções foram cobertas, Bandit apontou zero achados e pip-audit retornou zero avisos conhecidos. A auditoria permanece obrigatória. [Evidência da versão anterior](docs/evidence/validation-2026-12-30.txt) · [Evidência da remediação](docs/evidence/remediation-v2-2026-12-30.txt).
 
 ## Como executar
 
@@ -116,10 +116,10 @@ python -m src.crypto_lab
 python -m src.recovery
 python -m pytest -q
 python -m src.visual
-python -m streamlit run dashboard/app.py
+python -m uvicorn dashboard.app:app --host 127.0.0.1 --port 8501
 ```
 
-Acesse o endereço local indicado pelo Streamlit (normalmente http://127.0.0.1:8501). O painel permite filtrar ativos, severidade de alertas e riscos, inspecionar evidências e exportar CSV. Ele lê dados locais, não herda a autorização da API; não exponha publicamente.
+Acesse o painel FastAPI em http://127.0.0.1:8501. Os gráficos SVG e controles HTML não utilizam JavaScript ou serviços externos. O painel permite filtrar ativos, severidade de alertas e riscos, inspecionar evidências e exportar CSV. Ele lê dados locais, não herda a autorização da API; não exponha publicamente.
 
 ### API REST somente leitura
 
@@ -160,26 +160,25 @@ O pipeline produz 507 documentos no [formato NDJSON Bulk](outputs/elastic-bulk.n
 | SQLite: carga, FK, integridade e reconciliação | Executada | [JSON](docs/evidence/pipeline.json) |
 | 7 cenários controlados | Reconciliados | [report.json](outputs/report.json) |
 | API FastAPI (TestClient): permissões, filtros e rotas GET | Aprovada | [Tests](tests/test_api.py) |
-| Dashboard Streamlit (AppTest): render, filtros | Aprovado | [Tests](tests/test_dashboard.py) |
+| Dashboard FastAPI HTML/SVG: renderização, filtros, evidências, CSV | Aprovado | [Tests](tests/test_dashboard.py) |
 | Criptografia, assinatura, certificados e TLS 1.3 em memória | Aprovados | [JSON](docs/evidence/crypto-lab.json) |
 | Backup/restauração SQLite local | Aprovada | [JSON](docs/evidence/recovery.json) |
-| Pytest 49 testes | Aprovados | [Log](docs/evidence/pytest.txt) |
+| Pytest – versão 2 (64 testes) | Aprovados | [Log](docs/evidence/remediation-v2-2026-12-30.txt) |
 | Bandit | 0 achados no código analisado | [JSON](docs/evidence/bandit.json) |
 | pip-audit pós-remediação (histórico 18/12) | 0 avisos naquela consulta | [JSON histórico](docs/evidence/pip-audit.json) |
-| pip-audit (30/12) | 1 aviso, sem versão corrigida indicada | [Evidência atual](docs/evidence/validation-2026-12-30.txt) |
+| pip-audit (versão 2) | 0 avisos conhecidos, Pillow removido | [Evidência](docs/evidence/remediation-v2-2026-12-30.txt) |
 | Reprodução em cópia limpa | Aprovada | [Log](docs/evidence/reproducibility.txt) |
 | Exportação Elastic NDJSON | Gerada e validada localmente | [Tests](tests/test_model.py) |
 | Docker/Elastic nativos | Receitas documentadas, não executadas | [Docker](compose.yaml) / [Elastic](elastic/README.md) |
 | GitHub Actions | Restaurado; exige 100% cobertura, Bandit e auditoria de dependências | [Workflow](.github/workflows/quality.yml) |
 
-Os testes de interface e API utilizam AppTest e cliente ASGI, não comprovam publicação em servidor externo. O teste de restauração reconcilia os fingerprints lógicos das cinco tabelas em cópia temporária, sem demonstrar RTO/RPO de produção.
+Os testes de interface e API utilizam cliente ASGI, não comprovam publicação em servidor externo. O teste de restauração reconcilia os fingerprints lógicos das cinco tabelas em cópia temporária, sem demonstrar RTO/RPO de produção.
 
 ## Estrutura do repositório
 
 ```text
 .
 ├── .github/workflows/     # CI DevSecOps
-├── .streamlit/            # tema e configuração local
 ├── dashboard/             # aplicação interativa
 ├── data/                  # inventário, eventos e rótulos fictícios
 ├── docs/                  # certificado, matriz, playbook, evidências e referências

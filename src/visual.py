@@ -1,56 +1,79 @@
-"""Generate an executive preview from actual synthetic pipeline outputs."""
+"""Reproducible, accessible SVG visualisation with no image-decoding dependency."""
 from collections import Counter
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from src.model import ROOT,load_data,detect,configuration_findings,summary
+from html import escape
+from src.model import ROOT, load_data, detect, configuration_findings, summary
+
+INK = "#E7EDF5"
+MUTED = "#A9BBCD"
+TEAL = "#34B5C4"
+AMBER = "#F3A64C"
+BG = "#101B2B"
+PANEL = "#17283B"
+
+
+def label(x, y, value, size=15, color=INK, weight="normal"):
+    return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-weight="{weight}">{escape(str(value))}</text>'
+
+
+def chart(title, counts, color=TEAL, line=False):
+    """Draw an SVG bar or line chart, including a clear empty-state message."""
+    width, height = 600, 270
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}" font-family="system-ui,sans-serif">',
+             f'<rect width="{width}" height="{height}" rx="12" fill="{PANEL}"/>',
+             label(24, 34, title, 18, INK, "bold")]
+    if not counts:
+        parts.append(label(24, 100, "Nenhum registro no recorte.", 16, MUTED))
+    elif line:
+        values = list(counts.values())
+        top = max(1, max(values))
+        points = [(48 + i * 504 / max(1, len(values) - 1), 210 - value / top * 140) for i, value in enumerate(values)]
+        parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="3" points="' +
+                     " ".join(f"{x:.1f},{y:.1f}" for x, y in points) + '"/>')
+        for (name, value), (x, y) in zip(counts.items(), points):
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}"/>')
+            parts.append(label(x - 7, y - 9, value, 12))
+            parts.append(label(x - 12, 234, name[-5:], 12, MUTED))
+    else:
+        maximum = max(1, max(counts.values()))
+        step = 190 / len(counts)
+        for i, (name, value) in enumerate(counts.items()):
+            y = 62 + i * step
+            length = 270 * value / maximum
+            parts.extend([label(24, y + 14, name, 12),
+                          f'<rect x="244" y="{y:.1f}" width="{length:.1f}" height="20" rx="4" fill="{color}"/>',
+                          label(250 + length, y + 15, value, 13)])
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def daily(events):
+    return dict(sorted(Counter(e["timestamp"][:10] for e in events).items()))
 
 
 def main():
-    d=load_data()
-    alerts=detect(d)
-    risks=configuration_findings(d["assets"])
-    m=summary(d,alerts,risks)
-    bg="#101B2B";panel="#17283B";ink="#E7EDF5";muted="#A9BBCD";teal="#34B5C4";amber="#F3A64C";red="#F07474"
-    plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"text.color":ink,"axes.labelcolor":muted,
-                         "xtick.color":muted,"ytick.color":muted,"axes.edgecolor":"#42566A","axes.spines.top":False,"axes.spines.right":False})
-    fig=plt.figure(figsize=(13.6,7.6),facecolor=bg)
-    fig.text(.055,.925,"Secure DataOps Command Center",fontsize=27,weight="bold")
-    fig.text(.055,.875,"Laboratório defensivo • Hackers do Bem • 64 horas",fontsize=13,color=muted)
-    for x,v,l in [(0.055,m["assets"],"ativos fictícios"),(.30,m["events"],"eventos observados"),(.55,m["alerts"],"alertas detectados"),(.78,m["configuration_findings"],"achados de configuração")]:
-        fig.text(x,.79,str(v),fontsize=31,weight="bold",color=teal if x<.5 else amber)
-        fig.text(x,.745,l,fontsize=11,color=muted)
-    ax=fig.add_axes([.07,.43,.40,.235],facecolor=panel)
-    perday=Counter(e["timestamp"][:10] for e in d["events"])
-    days=sorted(perday)
-    xs=range(len(days))
-    ax.plot(xs,[perday[x] for x in days],color=teal,linewidth=2.5,marker="o",ms=4)
-    ax.set_xticks(list(xs)[::2],[d[-2:]+"/04" for d in days][::2])
-    ax.set_ylim(40,60);ax.set_ylabel("Eventos")
-    ax.set_title("Volume diário sintético",loc="left",weight="bold",color=ink)
-    ax.grid(alpha=.13)
-    ax2=fig.add_axes([.64,.43,.30,.235],facecolor=panel)
-    labels={"AUTH_BURST":"Falhas de autenticação","ENDPOINT_WARNING":"Alerta de endpoint","INTEGRITY_FAILURE":"Falha de integridade",
-            "PRIVILEGE_CHANGE":"Mudança de privilégio","RESTRICTED_EXPORT":"Exportação restrita","SOCIAL_REPORT":"Engenharia social"}
-    order=sorted(m["alerts_by_rule"].items(),key=lambda v:(v[1],v[0]))
-    ax2.barh([labels[x[0]] for x in order],[x[1] for x in order],color=teal,height=.58)
-    for i,(_,v) in enumerate(order):ax2.text(v+.06,i,str(v),color=ink,va="center",weight="bold")
-    ax2.set_xlim(0,2.6);ax2.set_xticks([0,1,2]);ax2.set_title("Alertas por regra",loc="left",weight="bold",color=ink);ax2.grid(axis="x",alpha=.13)
-    ax3=fig.add_axes([.07,.13,.40,.19],facecolor=panel)
-    kinds=["HIGH","MEDIUM"];vs=[m["alert_severity"].get(k,0) for k in kinds]
-    ax3.barh(["Média","Alta"],vs[::-1],color=[amber,red],height=.54)
-    for i,val in enumerate(vs[::-1]):ax3.text(val+.08,i,str(val),va="center",weight="bold")
-    ax3.set_xlim(0,5);ax3.set_title("Severidade de alertas",loc="left",weight="bold",color=ink);ax3.set_xlabel("Alertas (não incidentes confirmados)");ax3.grid(axis="x",alpha=.13)
-    ax4=fig.add_axes([.64,.13,.30,.19],facecolor=panel)
-    kinds=["CRITICAL","HIGH"];vs=[m["risk_severity"].get(k,0) for k in kinds]
-    ax4.barh(["Alto","Crítico"],vs[::-1],color=[amber,red],height=.54)
-    for i,val in enumerate(vs[::-1]):ax4.text(val+.08,i,str(val),va="center",weight="bold")
-    ax4.set_xlim(0,7);ax4.set_title("Criticidade dos riscos",loc="left",weight="bold",color=ink);ax4.set_xlabel("Achados simulados (score P × I)");ax4.grid(axis="x",alpha=.13)
-    fig.text(.055,.035,"Dados inteiramente fictícios · Triagem DRY RUN · Nenhum ataque, varredura ou ação remota",color=muted,fontsize=10)
-    fig.savefig(ROOT/"docs/assets/visao-executiva.png",dpi=150,facecolor=bg)
-    plt.close(fig)
-    print("PASS: preview generated using validated synthetic event and risk counts.")
+    d = load_data()
+    alerts = detect(d)
+    risks = configuration_findings(d["assets"])
+    m = summary(d, alerts, risks)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-label="Secure DataOps Command Center" font-family="system-ui,sans-serif">',
+             f'<rect width="1280" height="800" fill="{BG}"/>',
+             label(32, 55, "Secure DataOps Command Center", 34, INK, "bold"),
+             label(32, 86, "Laboratório defensivo • Hackers do Bem • 64 horas", 18, MUTED)]
+    for i, (title, value) in enumerate(zip(("Ativos fictícios", "Eventos", "Alertas", "Riscos de configuração"),
+                                           (m["assets"], m["events"], m["alerts"], m["configuration_findings"]))):
+        x = 32 + i * 310
+        parts.extend([label(x, 146, value, 38, TEAL if i < 2 else AMBER, "bold"), label(x, 173, title, 16, MUTED)])
+    panels = (chart("Volume diário sintético", daily(d["events"]), line=True),
+              chart("Alertas por regra", m["alerts_by_rule"]),
+              chart("Severidade de alertas", m["alert_severity"], AMBER),
+              chart("Criticidade dos riscos", m["risk_severity"], AMBER))
+    for i, panel in enumerate(panels):
+        x, y = 32 + (i % 2) * 620, 200 + (i // 2) * 280
+        parts.append(f'<g transform="translate({x} {y})">{panel}</g>')
+    parts.extend([label(32, 780, "Dados sintéticos · Triagem DRY RUN · Nenhuma ação remota", 15, MUTED), "</svg>"])
+    (ROOT / "docs/assets/visao-executiva.svg").write_text("".join(parts), encoding="utf-8")
+    print("PASS: preview SVG generated using validated synthetic event and risk counts.")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

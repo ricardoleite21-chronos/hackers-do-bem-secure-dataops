@@ -1,0 +1,21 @@
+Secure DataOps Command Center — Versão 2
+Validação local: 30/12/2026 (São Paulo); Python 3.12.16.
+
+Remediação: CVE-2026-137940 em Pillow 13.0.0, sem release corrigida no momento.
+Substituição do Streamlit/Matplotlib por FastAPI, HTML e SVG gerado em Python.
+Pillow não instalado e não requerido por nenhuma dependência. Nenhum aviso ignorado.
+Referência: https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+
+Verificações da instalação limpa:
+pip check: No broken requirements found.
+Pytest: 64 passed (inclui seis testes de dashboard: render, filtros, evidências, CSV, HTML/SVG escapados, matriz e preview).
+Cobertura de instruções (src, dashboard): TOTAL 542 0 100%.
+Bandit: zero achados, 677 linhas de código, 0 linhas e 0 arquivos ignorados.
+pip-audit --local: No known vulnerabilities found.
+CLI: geração, pipeline, criptografia/TLS em memória, recuperação e renderização SVG aprovados.
+Servidor Uvicorn nativo em loopback: HTTP 200 para dashboard com 500 eventos; CSV HIGH com 4 registros.
+Visualização SVG: inspecionada após renderização (1280 x 800).
+Cenário preservado: 8 ativos, 500 eventos, 7 alertas, 10 riscos, 7/7 casos sintéticos reconciliados.
+Testes de segurança e cobertura não equivalem a garantia absoluta ou homologação em produção.
+Docker/Elastic nativos não executados localmente.
+O workflow remoto continua com cobertura obrigatória 100%, Bandit e pip-audit sem exceções.

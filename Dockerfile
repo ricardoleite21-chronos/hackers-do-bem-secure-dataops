@@ -7,4 +7,4 @@ COPY --chown=10001:10001 . .
 USER 10001:10001
 RUN python -m src.pipeline
 EXPOSE 8501 8000
-CMD ["python","-m","streamlit","run","dashboard/app.py","--server.address=0.0.0.0"]
+CMD ["python","-m","uvicorn","dashboard.app:app","--host","0.0.0.0","--port","8501"]
