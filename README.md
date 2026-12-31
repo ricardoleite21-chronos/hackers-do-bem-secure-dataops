@@ -5,9 +5,11 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-Read%20Only-009688?style=flat-square&logo=fastapi)](src/api.py)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](dashboard/app.py)
 [![SQLite](https://img.shields.io/badge/SQLite-Validated-003B57?style=flat-square&logo=sqlite)](sql/schema.sql)
-[![Pytest](https://img.shields.io/badge/Pytest-49%20aprovados-2E8B57?style=flat-square)](docs/evidence/pytest.txt)
+[![Pytest](https://img.shields.io/badge/Pytest-61%20aprovados-2E8B57?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
+[![Coverage](https://img.shields.io/badge/Cobertura-100%25-2E8B57?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
+[![Quality](https://github.com/ricardoleite21-chronos/hackers-do-bem-secure-dataops/actions/workflows/quality.yml/badge.svg)](https://github.com/ricardoleite21-chronos/hackers-do-bem-secure-dataops/actions/workflows/quality.yml)
 [![Bandit](https://img.shields.io/badge/Bandit-0%20achados-2E8B57?style=flat-square)](docs/evidence/bandit.json)
-[![pip-audit](https://img.shields.io/badge/pip--audit-0%20avisos%20na%20consulta-2E8B57?style=flat-square)](docs/evidence/pip-audit.json)
+[![pip-audit](https://img.shields.io/badge/pip--audit-1%20aviso%20pendente-E0A000?style=flat-square)](docs/evidence/validation-2026-12-30.txt)
 [![Data](https://img.shields.io/badge/Dados-Sint%C3%A9ticos-087E89?style=flat-square)](data/events.csv)
 [![License](https://img.shields.io/badge/C%C3%B3digo-MIT-087E89?style=flat-square)](LICENSE)
 
@@ -79,9 +81,10 @@ A página e o manual públicos confirmam 64 horas e seis eixos; o projeto não r
 | Cenários sintéticos reconciliados | 7/7 |
 | Alertas observados | 7 (4 HIGH e 3 MEDIUM) |
 | Achados de configuração | 10 (6 CRITICAL e 4 HIGH) |
-| Testes automatizados | 49/49 |
+| Testes automatizados | 61/61 (100%) |
+| Cobertura de instruções Python (src e dashboard) | 100% (539/539) |
 | Bandit — achados na análise do código | 0 |
-| pip-audit — avisos conhecidos na consulta após remediação | 0 |
+| pip-audit — revisão de 30/12/2026 | 1 aviso pendente (Pillow 13.0.0) |
 
 Os alertas não são incidentes confirmados. Os dez riscos são condições fictícias a tratar, não CVEs ou falhas em equipamentos reais. O casamento exato de rótulos sintéticos não permite inferir acurácia em produção.
 
@@ -93,7 +96,9 @@ Os alertas não são incidentes confirmados. Os dez riscos são condições fict
 
 ### Destaque DevSecOps
 
-A primeira auditoria do ambiente Python encontrou 48 entradas de avisos em três pacotes (há IDs repetidos). As versões foram atualizadas, regressão e análise estática repetidas, e a auditoria final não retornou avisos conhecidos no conjunto instalado. Isso não garante segurança absoluta, nem elimina a necessidade de atualização contínua.
+Na auditoria histórica de 18/12/2026, a primeira consulta do ambiente Python encontrou 48 entradas de avisos em três pacotes (há IDs repetidos). As versões foram atualizadas, regressão e análise estática repetidas, e a auditoria final não retornou avisos conhecidos no conjunto instalado. Isso não garante segurança absoluta, nem elimina a necessidade de atualização contínua.
+
+**Revisão de 30/12/2026:** os 61 testes e 539/539 instruções passaram; Bandit retornou zero achados. O pip-audit identificou CVE-2026-137940 em Pillow 13.0.0, sem versão corrigida indicada na consulta. Não há versão mais recente no índice consultado; mantenha o laboratório local, sem imagens externas, e revalide quando houver correção. O CI não ignora esse aviso. [Evidência atual](docs/evidence/validation-2026-12-30.txt).
 
 ## Como executar
 
@@ -160,11 +165,12 @@ O pipeline produz 507 documentos no [formato NDJSON Bulk](outputs/elastic-bulk.n
 | Backup/restauração SQLite local | Aprovada | [JSON](docs/evidence/recovery.json) |
 | Pytest 49 testes | Aprovados | [Log](docs/evidence/pytest.txt) |
 | Bandit | 0 achados no código analisado | [JSON](docs/evidence/bandit.json) |
-| pip-audit pós-remediação | 0 avisos conhecidos na consulta | [JSON](docs/evidence/pip-audit.json) |
+| pip-audit pós-remediação (histórico 18/12) | 0 avisos naquela consulta | [JSON histórico](docs/evidence/pip-audit.json) |
+| pip-audit (30/12) | 1 aviso, sem versão corrigida indicada | [Evidência atual](docs/evidence/validation-2026-12-30.txt) |
 | Reprodução em cópia limpa | Aprovada | [Log](docs/evidence/reproducibility.txt) |
 | Exportação Elastic NDJSON | Gerada e validada localmente | [Tests](tests/test_model.py) |
 | Docker/Elastic nativos | Receitas documentadas, não executadas | [Docker](compose.yaml) / [Elastic](elastic/README.md) |
-| GitHub Actions | Configurado, execução após publicação | [Workflow](.github/workflows/quality.yml) |
+| GitHub Actions | Restaurado; exige 100% cobertura, Bandit e auditoria de dependências | [Workflow](.github/workflows/quality.yml) |
 
 Os testes de interface e API utilizam AppTest e cliente ASGI, não comprovam publicação em servidor externo. O teste de restauração reconcilia os fingerprints lógicos das cinco tabelas em cópia temporária, sem demonstrar RTO/RPO de produção.
 
